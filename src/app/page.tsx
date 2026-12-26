@@ -47,8 +47,7 @@ const articles = [
     slug: "what-is-cybersecurity",
     visual: "foundation",
     mark: "01",
-    visualTitle: "THE SECURITY
-FOUNDATION",
+    visualTitle: "THE SECURITY\nFOUNDATION",
   },
   {
     number: "02",
@@ -59,8 +58,7 @@ FOUNDATION",
     slug: "what-is-ethical-hacking",
     visual: "ethical",
     mark: "</>",
-    visualTitle: "TEST WITH
-PERMISSION",
+    visualTitle: "TEST WITH\nPERMISSION",
   },
   {
     number: "03",
@@ -71,8 +69,7 @@ PERMISSION",
     slug: "recognize-phishing",
     visual: "safety",
     mark: "!",
-    visualTitle: "PAUSE.
-CHECK. PROTECT.",
+    visualTitle: "PAUSE.\nCHECK. PROTECT.",
   },
 ];
 
