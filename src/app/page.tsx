@@ -5,105 +5,80 @@ type Topic = {
   title: string;
   description: string;
   icon: "shield" | "code" | "network" | "lock";
-  label: string;
-  tone: string;
+  accent: "blue" | "violet" | "mint" | "orange";
 };
 
 const topics: Topic[] = [
   {
     number: "01",
-    title: "Cybersecurity foundations",
-    description: "Understand the essentials, common threats, and the principles behind digital security.",
+    title: "Cybersecurity basics",
+    description: "Understand the core ideas, common threats, and language of digital security.",
     icon: "shield",
-    label: "START WITH THE BASICS",
-    tone: "blue",
+    accent: "blue",
   },
   {
     number: "02",
     title: "Ethical hacking",
-    description: "Explore authorized security testing, responsible disclosure, and safe practice.",
+    description: "Learn how authorized testers find weaknesses and help fix them responsibly.",
     icon: "code",
-    label: "TEST RESPONSIBLY",
-    tone: "violet",
+    accent: "violet",
   },
   {
     number: "03",
     title: "Network security",
-    description: "Discover how networks communicate and how connected systems are protected.",
+    description: "Discover how devices connect, communicate, and stay protected.",
     icon: "network",
-    label: "UNDERSTAND SYSTEMS",
-    tone: "teal",
+    accent: "mint",
   },
   {
     number: "04",
-    title: "Personal protection",
-    description: "Build safer habits for your accounts, devices, identity, and everyday browsing.",
+    title: "Online safety",
+    description: "Build smarter habits to protect your accounts, devices, and personal data.",
     icon: "lock",
-    label: "PROTECT WHAT MATTERS",
-    tone: "amber",
+    accent: "orange",
   },
 ];
 
-const learningSteps = [
-  {
-    number: "01",
-    title: "Understand",
-    description: "Start with clear explanations of the concepts behind digital security.",
-    icon: "01",
-  },
-  {
-    number: "02",
-    title: "Explore",
-    description: "Connect ideas to tools, examples, and real-world security scenarios.",
-    icon: "02",
-  },
-  {
-    number: "03",
-    title: "Practice safely",
-    description: "Use authorized labs and defensive exercises to build practical skills.",
-    icon: "03",
-  },
-  {
-    number: "04",
-    title: "Stay aware",
-    description: "Turn what you learn into better decisions and safer digital habits.",
-    icon: "04",
-  },
+const steps = [
+  { number: "01", title: "Learn the basics", description: "Get clear explanations of the concepts that matter." },
+  { number: "02", title: "See how it works", description: "Connect ideas with examples from the real digital world." },
+  { number: "03", title: "Practice safely", description: "Build skills in authorized labs and learning environments." },
+  { number: "04", title: "Apply what you know", description: "Make more confident, security-aware decisions every day." },
 ];
 
 const articles = [
   {
     number: "01",
-    category: "FOUNDATIONS",
+    category: "CYBERSECURITY BASICS",
     read: "6 MIN READ",
     title: "What Is Cybersecurity?",
-    description: "A clear introduction to digital security, why it matters, and the principles that protect information.",
+    description: "A friendly introduction to digital security, why it matters, and the ideas that help protect information.",
     slug: "what-is-cybersecurity",
-    visual: "foundation",
-    mark: "01",
-    visualTitle: "THE SECURITY\nFOUNDATION",
+    visual: "basics",
+    label: "THE BIG PICTURE",
+    symbol: "01",
   },
   {
     number: "02",
     category: "ETHICAL HACKING",
     read: "8 MIN READ",
     title: "What Is Ethical Hacking?",
-    description: "How authorized security professionals identify weaknesses and help make systems safer.",
+    description: "Discover how security professionals test systems with permission and improve their defences.",
     slug: "what-is-ethical-hacking",
-    visual: "ethical",
-    mark: "</>",
-    visualTitle: "TEST WITH\nPERMISSION",
+    visual: "hacking",
+    label: "TEST WITH PERMISSION",
+    symbol: "{ }",
   },
   {
     number: "03",
     category: "ONLINE SAFETY",
     read: "5 MIN READ",
     title: "How to Recognize Phishing",
-    description: "Learn the warning signs of suspicious messages before they put your information at risk.",
+    description: "Spot suspicious messages, check links, and protect your personal information before you click.",
     slug: "recognize-phishing",
-    visual: "safety",
-    mark: "!",
-    visualTitle: "PAUSE. CHECK.\nTHEN PROCEED.",
+    visual: "phishing",
+    label: "PAUSE. CHECK. PROTECT.",
+    symbol: "!",
   },
 ];
 
@@ -139,53 +114,46 @@ function TopicIcon({ kind }: { kind: Topic["icon"] }) {
   );
 }
 
-function ShieldVisual() {
+function HeroArtwork() {
   return (
-    <div className="hero-visual" aria-label="Illustration of a digital security monitoring interface">
-      <div className="visual-topbar">
-        <div className="window-controls"><i></i><i></i><i></i></div>
-        <span>CYBERSECURITY / FIELD GUIDE</span>
-        <span className="visual-live"><i></i> LIVE LEARNING</span>
+    <div className="hero-artwork" aria-label="Illustration showing digital security layers">
+      <div className="artwork-glow artwork-glow--blue"></div>
+      <div className="artwork-glow artwork-glow--purple"></div>
+      <div className="artwork-grid"></div>
+
+      <div className="artwork-heading">
+        <span>YOUR DIGITAL WORLD</span>
+        <span className="artwork-heading-dot"></span>
       </div>
 
-      <div className="visual-main">
-        <div className="visual-overline">YOUR DIGITAL WORLD, UNDERSTOOD</div>
-        <div className="visual-title">Awareness is<br /><span>your first layer.</span></div>
+      <div className="artwork-orbit artwork-orbit--one"></div>
+      <div className="artwork-orbit artwork-orbit--two"></div>
+      <div className="artwork-orbit artwork-orbit--three"></div>
 
-        <div className="radar-scene">
-          <div className="radar-ring radar-ring--outer"></div>
-          <div className="radar-ring radar-ring--middle"></div>
-          <div className="radar-ring radar-ring--inner"></div>
-          <div className="radar-sweep"></div>
-          <div className="radar-cross radar-cross--vertical"></div>
-          <div className="radar-cross radar-cross--horizontal"></div>
-          <div className="radar-shield">
-            <svg viewBox="0 0 54 62" fill="none" aria-hidden="true">
-              <path d="M27 3 48 11v15c0 15-9 25-21 32C15 51 6 41 6 26V11L27 3Z" />
-              <path d="m18 29 6 6 13-14" />
-            </svg>
-          </div>
-          <span className="radar-point radar-point--one"></span>
-          <span className="radar-point radar-point--two"></span>
-          <span className="radar-point radar-point--three"></span>
-          <span className="radar-tag radar-tag--one">PRIVACY</span>
-          <span className="radar-tag radar-tag--two">DEFENCE</span>
-        </div>
-
-        <div className="visual-readout">
-          <div><span className="readout-dot readout-dot--blue"></span><span>Learn the signals</span><b>01</b></div>
-          <div><span className="readout-dot readout-dot--green"></span><span>Recognize the risks</span><b>02</b></div>
-          <div><span className="readout-dot readout-dot--violet"></span><span>Make safer choices</span><b>03</b></div>
-        </div>
+      <div className="artwork-shield">
+        <svg viewBox="0 0 100 112" fill="none" aria-hidden="true">
+          <path d="M50 5 89 19v27c0 29-16 47-39 61C27 93 11 75 11 46V19L50 5Z" />
+          <path d="m31 54 13 13 27-29" />
+        </svg>
       </div>
 
-      <div className="visual-bottom">
-        <span>KNOWLEDGE / AWARENESS / PROTECTION</span>
-        <span>ISSUE NO. 001</span>
+      <div className="artwork-node artwork-node--one"><i></i><span>PRIVACY</span></div>
+      <div className="artwork-node artwork-node--two"><i></i><span>PROTECTION</span></div>
+      <div className="artwork-node artwork-node--three"><i></i><span>AWARENESS</span></div>
+
+      <div className="artwork-card artwork-card--top">
+        <span className="artwork-card-icon artwork-card-icon--mint">✓</span>
+        <span><b>Think before you click</b><small>A small habit. A big difference.</small></span>
       </div>
 
-      <div className="floating-note floating-note--top"><span className="floating-note-icon">✳</span><span>THINK BEFORE YOU CLICK</span></div>
-      <div className="floating-note floating-note--bottom"><span className="floating-note-check">✓</span><span>LEARN. VERIFY. PROTECT.</span></div>
+      <div className="artwork-card artwork-card--bottom">
+        <span className="artwork-card-icon artwork-card-icon--purple">✳</span>
+        <span><b>Knowledge is your first layer</b><small>Learn • Understand • Protect</small></span>
+      </div>
+
+      <span className="artwork-star artwork-star--one">✳</span>
+      <span className="artwork-star artwork-star--two">✳</span>
+      <span className="artwork-index">FIG. 001 / DIGITAL AWARENESS</span>
     </div>
   );
 }
@@ -205,18 +173,18 @@ export default function HomePage() {
           <nav className="desktop-nav" aria-label="Main navigation">
             <a className="active" href="/">Home</a>
             <a href="/blog">Blog</a>
-            <a href="/categories">Learning paths</a>
+            <a href="/categories">Topics</a>
             <a href="/about">About</a>
           </nav>
 
-          <a className="header-cta" href="/blog">Explore the guides <Arrow /></a>
+          <a className="header-cta" href="/blog">Explore the blog <Arrow /></a>
 
           <details className="mobile-nav">
             <summary aria-label="Open navigation"><span></span><span></span></summary>
             <nav aria-label="Mobile navigation">
               <a href="/">Home</a>
               <a href="/blog">Blog</a>
-              <a href="/categories">Learning paths</a>
+              <a href="/categories">Topics</a>
               <a href="/about">About</a>
             </nav>
           </details>
@@ -225,98 +193,85 @@ export default function HomePage() {
 
       <main id="main-content">
         <section className="hero">
-          <div className="hero-grid" aria-hidden="true"></div>
-          <div className="hero-ambient hero-ambient--one" aria-hidden="true"></div>
-          <div className="hero-ambient hero-ambient--two" aria-hidden="true"></div>
+          <div className="hero-wash hero-wash--one"></div>
+          <div className="hero-wash hero-wash--two"></div>
 
           <div className="hero-inner">
-            <div className="hero-content">
-              <div className="eyebrow"><span className="eyebrow-pulse"></span> A FIELD GUIDE TO DIGITAL SECURITY</div>
-              <h1>Stay curious.<br /><span>Stay secure.</span></h1>
-              <p className="hero-copy">
-                Cybersecurity can feel complicated. Here, it becomes clear.
-                Learn how digital threats work, explore security tools, and build
-                practical habits to protect what matters.
+            <div className="hero-copy-block">
+              <div className="eyebrow"><span className="eyebrow-mark"></span> A FRIENDLIER WAY TO LEARN CYBERSECURITY</div>
+              <h1>Make sense of<br /><span>cybersecurity.</span></h1>
+              <p className="hero-description">
+                Understand the digital world without getting lost in jargon.
+                Explore practical guides, learn how threats work, and build
+                safer habits one step at a time.
               </p>
 
               <div className="hero-actions">
-                <a className="button button-primary" href="#learning-path">Find your learning path <Arrow /></a>
-                <a className="text-link" href="/blog">Browse all guides <span>→</span></a>
+                <a className="button button-primary" href="#learning-path">Explore learning paths <Arrow /></a>
+                <a className="text-link" href="/blog">Read the latest guides <span>→</span></a>
               </div>
 
-              <div className="hero-proof">
-                <span><i className="proof-icon proof-icon--blue">✓</i> Beginner friendly</span>
-                <span><i className="proof-icon proof-icon--green">✓</i> Practice responsibly</span>
-                <span><i className="proof-icon proof-icon--violet">✓</i> Learn at your pace</span>
+              <div className="hero-points">
+                <span><i className="point-check">✓</i> Clear explanations</span>
+                <span><i className="point-check">✓</i> Responsible learning</span>
+                <span><i className="point-check">✓</i> Beginner friendly</span>
               </div>
             </div>
 
-            <ShieldVisual />
+            <HeroArtwork />
           </div>
 
-          <div className="hero-edge">
-            <span>LEARN WITH CLARITY / PRACTICE WITH PURPOSE</span>
+          <div className="hero-foot">
+            <span>LEARN WITH CLARITY. PRACTICE WITH PURPOSE.</span>
             <span>SCROLL TO EXPLORE <b>↓</b></span>
           </div>
         </section>
 
-        <div className="signal-strip" aria-label="Learn, understand, practice responsibly, protect">
-          <div className="signal-track">
-            {[0, 1].map((copy) => (
-              <div className="signal-group" key={copy} aria-hidden={copy === 1}>
-                <span>LEARN</span><i>✳</i><span>UNDERSTAND</span><i>✳</i><span>PRACTICE RESPONSIBLY</span><i>✳</i><span>PROTECT</span><i>✳</i>
-              </div>
-            ))}
-          </div>
-        </div>
-
         <section className="intro-section section-wrap">
-          <Reveal className="intro-label">
-            <span className="section-kicker">A CLEARER WAY TO LEARN</span>
-            <span className="section-index">01 / THE APPROACH</span>
-          </Reveal>
-
-          <div className="intro-row">
-            <Reveal className="intro-heading">
-              <h2>Big subject.<br /><span>Small, clear steps.</span></h2>
+          <Reveal className="section-kicker">A CLEARER WAY TO LEARN</Reveal>
+          <div className="intro-grid">
+            <Reveal>
+              <h2>Not more noise.<br /><span>More understanding.</span></h2>
             </Reveal>
-            <Reveal className="intro-copy" delay={120}>
+            <Reveal delay={100}>
               <p>
-                Good security knowledge should be practical, approachable, and
-                easy to use. Start with the basics, connect the ideas, then turn
-                what you learn into confident everyday decisions.
+                Cybersecurity is a big subject, but learning it doesn't have to be
+                overwhelming. We break important ideas into useful explanations
+                that help you understand what is happening—and what you can do about it.
               </p>
-              <a className="under-link" href="/about">Get to know this learning space <Arrow /></a>
+              <a className="under-link" href="/about">Discover our approach <Arrow /></a>
             </Reveal>
           </div>
 
-          <Reveal className="principle-row" delay={80}>
-            <div className="principle-item"><span className="principle-symbol principle-symbol--blue">◎</span><div><b>Clarity first</b><span>Understand the why, not just the what.</span></div></div>
-            <div className="principle-item"><span className="principle-symbol principle-symbol--violet">⌘</span><div><b>Practical learning</b><span>Connect concepts with real examples.</span></div></div>
-            <div className="principle-item"><span className="principle-symbol principle-symbol--green">↗</span><div><b>Responsible practice</b><span>Learn safely and respect permissions.</span></div></div>
-          </Reveal>
+          <div className="value-row">
+            <Reveal delay={0}>
+              <div className="value-item"><span className="value-icon value-icon--blue">◎</span><div><b>Understand the why</b><p>Build real understanding, not memorized definitions.</p></div></div>
+            </Reveal>
+            <Reveal delay={80}>
+              <div className="value-item"><span className="value-icon value-icon--violet">⌘</span><div><b>Learn by exploring</b><p>Connect concepts with tools and everyday examples.</p></div></div>
+            </Reveal>
+            <Reveal delay={160}>
+              <div className="value-item"><span className="value-icon value-icon--mint">↗</span><div><b>Practice responsibly</b><p>Develop skills in safe, authorized environments.</p></div></div>
+            </Reveal>
+          </div>
         </section>
 
         <section className="topics-section" id="learning-path">
           <div className="section-wrap">
             <Reveal className="section-heading">
               <div>
-                <span className="section-kicker">EXPLORE THE FUNDAMENTALS</span>
-                <h2>Choose what you want to understand.</h2>
-                <p className="section-description">Four starting points. One stronger understanding of your digital world.</p>
+                <span className="section-kicker">FIND YOUR STARTING POINT</span>
+                <h2>Explore the world of cyber.</h2>
+                <p>Choose a topic that interests you. We'll help you make sense of it.</p>
               </div>
-              <a className="under-link" href="/categories">View all topics <Arrow /></a>
+              <a className="under-link" href="/categories">All topics <Arrow /></a>
             </Reveal>
 
             <div className="topic-grid">
               {topics.map((topic, index) => (
                 <Reveal key={topic.number} delay={index * 75}>
-                  <a className={`topic-card topic-card--${topic.tone}`} href="/categories">
-                    <div className="topic-card-head">
-                      <span className="topic-number">{topic.number} <i>/ 04</i></span>
-                      <span className="topic-icon"><TopicIcon kind={topic.icon} /></span>
-                    </div>
-                    <span className="topic-label">{topic.label}</span>
+                  <a className={`topic-card topic-card--${topic.accent}`} href="/categories">
+                    <div className="topic-top"><span>{topic.number} <i>/ 04</i></span><span className="topic-icon"><TopicIcon kind={topic.icon} /></span></div>
                     <h3>{topic.title}</h3>
                     <p>{topic.description}</p>
                     <span className="topic-link">Explore topic <Arrow /></span>
@@ -328,22 +283,21 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="method-section">
-          <div className="section-wrap">
-            <Reveal className="method-heading">
-              <span className="section-kicker">A SIMPLE WAY FORWARD</span>
-              <h2>Learn it. Connect it.<br /><span>Use it wisely.</span></h2>
-              <p>Follow a path that takes you from first principles to useful, responsible security habits.</p>
+        <section className="learning-section">
+          <div className="section-wrap learning-layout">
+            <Reveal className="learning-intro">
+              <span className="section-kicker">A SIMPLE PATH FORWARD</span>
+              <h2>Learn a little.<br /><span>Understand a lot.</span></h2>
+              <p>Build your knowledge in a way that feels clear, practical, and easy to revisit.</p>
+              <a className="under-link" href="/blog">Start with a guide <Arrow /></a>
             </Reveal>
-
-            <div className="method-grid">
-              {learningSteps.map((step, index) => (
-                <Reveal key={step.number} delay={index * 90}>
-                  <div className="method-card">
-                    <div className="method-card-top"><span>{step.number}</span><span className="method-arrow">↗</span></div>
-                    <div className="method-number">{step.icon}</div>
-                    <h3>{step.title}</h3>
-                    <p>{step.description}</p>
+            <div className="learning-steps">
+              {steps.map((step, index) => (
+                <Reveal key={step.number} delay={index * 70}>
+                  <div className="learning-step">
+                    <span className="step-number">{step.number}</span>
+                    <div><h3>{step.title}</h3><p>{step.description}</p></div>
+                    <span className="step-arrow">↗</span>
                   </div>
                 </Reveal>
               ))}
@@ -351,13 +305,13 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="articles-section" id="featured-articles">
+        <section className="articles-section">
           <div className="section-wrap">
             <Reveal className="section-heading">
               <div>
                 <span className="section-kicker">THE KNOWLEDGE LIBRARY</span>
                 <h2>Good places to begin.</h2>
-                <p className="section-description">Start with the essentials and build your understanding one guide at a time.</p>
+                <p>Start with the essentials and build your understanding one guide at a time.</p>
               </div>
               <a className="under-link" href="/blog">Visit the blog <Arrow /></a>
             </Reveal>
@@ -368,14 +322,13 @@ export default function HomePage() {
                   <article className="article-card">
                     <a className={`article-art article-art--${article.visual}`} href={`/blog/${article.slug}`} aria-label={`Read ${article.title}`}>
                       <span className="art-label">CYBERSECURITY / FIELD NOTES</span>
-                      <span className="art-mark">{article.mark}</span>
-                      <span className="art-title">{article.visualTitle}</span>
-                      <span className="art-index">{article.number}</span>
-                      <span className="art-orbit art-orbit-one"></span>
-                      <span className="art-orbit art-orbit-two"></span>
+                      <span className="art-symbol">{article.symbol}</span>
+                      <span className="art-caption">{article.label}</span>
+                      <span className="art-number">{article.number}</span>
+                      <span className="art-orbit art-orbit--one"></span>
+                      <span className="art-orbit art-orbit--two"></span>
                     </a>
-
-                    <div className="article-content">
+                    <div className="article-body">
                       <div className="article-meta"><span>{article.category}</span><span>{article.read}</span></div>
                       <h3><a href={`/blog/${article.slug}`}>{article.title}</a></h3>
                       <p>{article.description}</p>
@@ -390,14 +343,14 @@ export default function HomePage() {
 
         <section className="closing-section section-wrap">
           <Reveal className="closing-panel">
-            <div className="closing-orb" aria-hidden="true"></div>
-            <div className="closing-copy">
+            <div className="closing-decoration closing-decoration--one"></div>
+            <div className="closing-decoration closing-decoration--two"></div>
+            <div className="closing-content">
               <span className="section-kicker">YOUR NEXT STEP STARTS HERE</span>
-              <h2>Make security part<br />of your everyday thinking.</h2>
-              <p>Build awareness today. Strengthen your digital confidence for tomorrow.</p>
+              <h2>A safer digital world<br />starts with understanding.</h2>
+              <p>Explore the guides. Ask better questions. Build confidence with every concept.</p>
             </div>
-            <a className="button button-light" href="/blog">Start exploring <Arrow /></a>
-            <span className="closing-index">CYBERSEC WITH UME / LEARN BY DOING</span>
+            <a className="button button-white" href="/blog">Start learning <Arrow /></a>
           </Reveal>
         </section>
       </main>
@@ -413,11 +366,7 @@ export default function HomePage() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} CyberSec with Ume. All rights reserved.</span>
-          <div>
-            <a href="/privacy-policy">Privacy</a>
-            <a href="/disclaimer">Disclaimer</a>
-            <a href="/contact">Contact</a>
-          </div>
+          <div><a href="/privacy-policy">Privacy</a><a href="/disclaimer">Disclaimer</a><a href="/contact">Contact</a></div>
           <span>BUILT FOR CURIOUS MINDS.</span>
         </div>
       </footer>
